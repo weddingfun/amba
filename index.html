@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<!-- 檔案：amba 正式場圖座位表｜版本：2026-11-10 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>amba 座位表｜想樂創意</title>
+<style>
+:root{--g:#9D380E;--g2:#b0491c;--blue:#6BA1C7;--bg:#faf6f3;--line:#e8d6cc;--ink:#3a2a22;--mute:#8a7568;--ok:#4f8a5b;--warn:#c27a1a;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;font-size:15px}
+header{background:linear-gradient(90deg,#8a3009,#b0491c);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:18px}
+header .sub{font-size:13px;opacity:.9;margin-top:3px}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 80px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.stat{font-size:14px}.stat b{color:var(--g);font-size:16px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#f3e7e0;color:var(--g)}
+.save-status{margin-left:auto;font-size:12px;color:var(--mute)}
+.save-status.error{color:var(--bad)}
+.notice{background:#fff8f4;border:1px solid #f0d5c6;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px;line-height:1.6}
+.notice.bad{background:#fdf0ee;border-color:#f1c3bc;color:var(--bad)}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative;max-height:78vh;-webkit-overflow-scrolling:touch}
+.map{position:relative;width:100%;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+.map img{display:block;width:100%;pointer-events:none}
+.mk{position:absolute;transform:translate(-50%,-50%);min-width:30px;padding:3px 7px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.25;text-align:center;white-space:nowrap;cursor:pointer;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;background:#9c8f88;touch-action:none}
+.mk small{display:block;font-weight:400;font-size:10px;opacity:.95}
+.mk.part{background:var(--warn)}.mk.full{background:var(--ok)}.mk.over{background:var(--bad)}
+.mk.zone{background:rgba(107,161,199,.92);border-style:dashed}
+.mk.sel{outline:3px solid var(--g);outline-offset:1px}
+.mk{z-index:2}
+.st{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #9D380E;cursor:pointer;z-index:1;box-sizing:border-box}
+.st.f{background:#7a5a4a;border-color:#fff}
+.lg{display:inline-flex;align-items:center;gap:3px;margin-left:8px;white-space:nowrap}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.st.hl,.cd.hl b{box-shadow:0 0 0 3px #6BA1C7}
+.crop{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff}
+.crop img{position:absolute;max-width:none;pointer-events:none;opacity:.55}
+.cd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:1}
+.cd b{width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid #9D380E;color:#9D380E;font-size:10px;line-height:15px;text-align:center;box-sizing:border-box}
+.cd.f b{background:#7a5a4a;border-color:#7a5a4a;color:#fff}
+.cd i{font-style:normal;font-size:9px;line-height:1.1;background:rgba(255,255,255,.9);padding:0 2px;border-radius:3px;max-width:36px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:1px}
+.cd i:empty{display:none}
+.chint{font-size:12px;color:var(--mute);margin:-2px 0 6px}
+.card.wide{grid-column:1/-1}.card.wide .seats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.si{display:flex;align-items:center;gap:4px}.si>em{font-style:normal;font-size:11px;font-weight:700;color:#9D380E;min-width:18px;text-align:right}
+.zoombar{display:flex;gap:6px;margin:8px 0}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+button.pri{background:var(--g);border-color:var(--g);color:#fff}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.danger{color:var(--bad);border-color:#f1c3bc}
+h2{font-size:16px;margin:18px 0 8px;color:var(--g)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card.hl{box-shadow:0 0 0 3px var(--blue)}
+.card .hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.card .hd b{font-size:15px}
+.card .hd .cnt{margin-left:auto;font-size:12px;color:var(--mute)}
+.card .hd .cnt.over{color:var(--bad);font-weight:600}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.seats input,.card textarea,.card input.note{width:100%;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:1px solid #e3d3c9;border-radius:6px;background:#fffdfb}
+.seats input:focus,.card textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.card textarea{min-height:52px;margin-top:6px;resize:vertical}
+.zdesc{font-size:13px;color:var(--mute);margin-bottom:4px;white-space:pre-wrap}
+.addseat{margin-top:6px;font-size:12px;padding:4px 8px}
+.fl{flex:none;font:inherit;font-size:11px;padding:3px 5px;border:1px solid #e3d3c9;border-radius:6px;background:#fff;color:#b9a79c;cursor:pointer}
+.fl.on.kid{background:#6BA1C7;border-color:#6BA1C7;color:#fff}.fl.on.veg{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.tno{width:58px;flex:none;font:inherit;font-size:15px;font-weight:700;color:#9D380E;text-align:center;padding:4px 4px;border:1px solid #e3d3c9;border-radius:6px;background:#fffdfb}
+.ttl{flex:1;min-width:0;font:inherit;font-size:14px;padding:4px 8px;border:1px solid #e3d3c9;border-radius:6px;background:#fffdfb}
+.cd s{position:absolute;top:-8px;right:-12px;text-decoration:none;font-size:10px;font-weight:700;line-height:13px;padding:0 3px;border-radius:4px;color:#fff;background:#2b78b0;border:1px solid #fff}
+.cd.k b{background:#2b78b0;border-color:#2b78b0;color:#fff}.cd.v b{background:#1f7a46;border-color:#1f7a46;color:#fff}.cd.k.v b{background:linear-gradient(90deg,#2b78b0 50%,#1f7a46 50%)}
+.st[data-f]{width:15px;height:15px;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #333;z-index:3}
+.st[data-f]::after{content:attr(data-f);position:absolute;inset:0;font-size:8px;font-weight:700;line-height:12px;text-align:center;color:#fff}
+.st.k{background:#2b78b0}.st.v{background:#1f7a46}.st.k.v{background:linear-gradient(90deg,#2b78b0 50%,#1f7a46 50%);width:20px;border-radius:8px}
+.flagsum{font-size:13px;margin:6px 0 0;line-height:1.7}.flagsum b{display:inline-block;padding:0 6px;border-radius:4px;color:#fff;margin-right:4px}
+.flagsum .fk{background:#2b78b0}.flagsum .fv{background:#1f7a46}
+.cd s.v{right:auto;left:-12px;background:#1f7a46}
+.fhint{font-size:12px;color:var(--mute);margin:2px 0 6px}
+.over-row input{border-color:var(--bad)!important}
+.panel{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--g);box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20;display:none}
+.panel.show{display:block}
+.panel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.panel label{font-size:13px;color:var(--mute)}
+.panel input,.panel select,.panel textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #e3d3c9;border-radius:6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:30}
+.dlg{background:#fff;border-radius:12px;padding:18px;width:min(340px,92vw)}
+.dlg input{width:100%;font:inherit;padding:8px;border:1px solid #e3d3c9;border-radius:6px;margin:10px 0}
+.empty{text-align:center;padding:40px 16px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:10px}
+.pool span{display:inline-block;background:#f3e7e0;border-radius:6px;padding:2px 8px;margin:2px;font-size:13px}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .st[data-f]{width:20px;height:20px}.st[data-f]::after{font-size:11px;line-height:17px}.st.k.v{width:28px;border-radius:10px}
+  .cd s{font-size:12px;line-height:15px}
+  .flagsum{font-size:12px;border:1.5px solid #333;border-radius:6px;padding:4px 8px;margin:4px 0}
+  header{background:none;color:#000;padding:0 0 6px}.bar button,.zoombar,.panel,.tools,.addseat,.no-print,.save-status,.fl:not(.on){display:none!important}.ttl,.tno{border:none;padding:0;font-weight:700}
+  .mapbox{max-height:none;overflow:visible;border:none}.map{width:100%!important}
+  .wrap{padding:0;max-width:none}.cards{grid-template-columns:repeat(3,1fr);gap:6px}
+  .card{break-inside:avoid;padding:6px 8px}.seats input{border:none;border-bottom:1px solid #ccc;border-radius:0;padding:2px 4px;font-size:12px}
+  .card textarea{border:none;min-height:0;font-size:12px}
+}
+</style>
+<script src="https://weddingfun.github.io/doubletree/extra-tables.js"></script>
+</head>
+<body>
+<header><h1 id="ttl">amba 座位表</h1><div class="sub" id="sub">載入中…</div></header>
+<div class="wrap">
+  <div id="staffBar" class="notice no-print" style="display:none"></div>
+  <div class="bar">
+    <span class="stat">已填 <b id="sFilled">0</b> 位</span>
+    <span class="stat">座位 <b id="sCap">0</b> 位</span>
+    <span class="stat" id="sForm"></span>
+    <span class="stat" id="sFlags"></span>
+    <button class="no-print" onclick="window.print()">🖨 列印／存 PDF</button>
+    <span class="save-status" id="saveStatus"></span>
+  </div>
+  <div class="flagsum" id="flagSum"></div>
+  <div id="warn"></div>
+  <div id="main"><div class="empty">載入中…</div></div>
+</div>
+<div class="panel" id="panel"></div>
+<script>
+(function(){
+'use strict';
+var BASE_URL = 'https://script.google.com/macros/s/AKfycbwV3pXKiwOBCbvv_W0ysv1_mjGsAnK4VqKQI5-jAbjDWGgEaBpVJufiszaVhYsc73Lg/exec';
+var TOKEN = (location.search.match(/[?&]token=([^&]+)/) || [])[1]; TOKEN = TOKEN ? decodeURIComponent(TOKEN) : '';
+var STAFF = /staff/.test(location.hash) || /[?&]staff=1/.test(location.search);
+var PW = ''; try { PW = sessionStorage.getItem('wfAmbaPw') || ''; } catch (e) {}
+var ORDER = {}, FORM = {}, SEAT = null, LOADED = false, ZOOM = 1, SEL = null, TOOL = null, HL = null, PTSID = null, KIDID = null, AR = 0;
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var driveId = function (u) { return (String(u || '').match(/\/d\/([\w-]+)/) || String(u || '').match(/[?&]id=([\w-]+)/) || [])[1] || ''; };
+var imgUrl = function (id) { return 'https://lh3.googleusercontent.com/d/' + id; };
+var now = function () { var d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+function setStatus(cls, msg) { var el = $('saveStatus'); el.className = 'save-status ' + cls; el.textContent = msg; }
+function blank() { return { v: 'map', plan: null, tables: {} }; }
+function items() { return (SEAT && SEAT.plan && SEAT.plan.items) || {}; }
+function ids() {
+  var it = items();
+  return Object.keys(it).sort(function (a, b) {
+    var ka = it[a].kind === 'zone' ? 1 : 0, kb = it[b].kind === 'zone' ? 1 : 0;
+    return ka - kb || String(it[a].label).localeCompare(String(it[b].label), 'zh-Hant', { numeric: true });
+  });
+}
+function tbl(id) { SEAT.tables = SEAT.tables || {}; var t = SEAT.tables[id] = SEAT.tables[id] || {}; t.seats = t.seats || []; return t; }
+function filled(id) { var t = (SEAT.tables || {})[id]; return t && t.seats ? t.seats.filter(function (s) { return s && String(s.name || '').trim(); }).length : 0; }
+function newId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+// ── 載入 ──
+function load() {
+  if (!TOKEN) { $('main').innerHTML = '<div class="empty">連結無效，請聯繫想樂創意。</div>'; return; }
+  fetch(BASE_URL + '?token=' + encodeURIComponent(TOKEN) + '&action=getSeatData&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    ORDER = d.order || {}; FORM = d.form || {};
+    SEAT = (d.seat && d.seat.v === 'map') ? d.seat : (d.seat ? null : blank());
+    if (!SEAT) { $('main').innerHTML = '<div class="empty">這組已使用其他格式的座位表，請聯繫想樂創意。</div>'; return; }
+    SEAT.tables = SEAT.tables || {};
+    SY_BASE = JSON.stringify(SEAT); LOADED = true;
+    $('ttl').textContent = (ORDER.groomName || '') + ' & ' + (ORDER.brideName || '') + '｜座位表';
+    $('sub').textContent = [ORDER.weddingDate, ORDER.venueName || 'amba', ORDER.mealSession].filter(Boolean).join('｜');
+    document.title = $('ttl').textContent + '｜想樂創意';
+    if (STAFF && !PW) askPw(); else render();
+  }).catch(function (e) { $('main').innerHTML = '<div class="empty">載入失敗，請重新整理（' + esc(e.message) + '）</div>'; });
+}
+
+// ── 想樂專用密碼 ──
+function post(body) {
+  return fetch(BASE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+}
+function askPw(msg) {
+  var m = document.createElement('div'); m.className = 'mask';
+  m.innerHTML = '<div class="dlg"><b>想樂專用：標桌模式</b><div style="font-size:13px;color:#8a7568;margin-top:4px">' + (msg || '請輸入想樂專用密碼') + '</div><input type="password" id="pwIn" autocomplete="off"><div style="display:flex;gap:8px;justify-content:flex-end"><button id="pwNo">只看不編輯</button><button class="pri" id="pwOk">進入</button></div></div>';
+  document.body.appendChild(m);
+  var go = function () {
+    var v = $('pwIn').value; $('pwOk').disabled = true;
+    post({ token: TOKEN, action: 'checkStaff', pw: v }).then(function (r) {
+      m.remove();
+      if (r && r.success) { PW = v; try { sessionStorage.setItem('wfAmbaPw', v); } catch (e) {} render(); }
+      else askPw('密碼不正確，請再試一次');
+    }).catch(function (e) { m.remove(); askPw('驗證失敗：' + e.message); });
+  };
+  $('pwOk').onclick = go; $('pwIn').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  $('pwNo').onclick = function () { m.remove(); STAFF = false; render(); };
+  setTimeout(function () { $('pwIn').focus(); }, 50);
+}
+function staffOn() { return STAFF && !!PW; }
+
+// ── 畫面 ──
+function render() {
+  var plan = SEAT.plan, edit = staffOn();
+  var latestImg = driveId(ORDER.layoutPlanUrl);
+  var img = edit ? (latestImg || (plan && plan.img)) : (plan && plan.img);
+  var sb = $('staffBar');
+  if (edit) {
+    sb.style.display = 'block';
+    sb.innerHTML = '<b>📍 標桌模式（想樂專用）</b>　選下方工具後點場圖新增；拖曳可移動；點標記可修改或刪除。改完會自動儲存。' +
+      (plan && plan.img && latestImg && plan.img !== latestImg ? '<div style="color:#c0392b;margin-top:4px">⚠️ 正式場圖已更換，請確認標記位置，確認後按 <button onclick="WF.applyImg()">套用新場圖</button>（新人才會看到新圖）</div>' : '') +
+      '<div class="tools" style="margin-top:8px"><span style="font-size:13px">新增：</span>' +
+      ['8', '10', '12', '16'].map(function (n) { return '<button data-tool="t' + n + '" onclick="WF.tool(\'t' + n + '\')">' + n + 'P 桌</button>'; }).join('') +
+      '<button data-tool="tc" onclick="WF.tool(\'tc\')">自訂人數</button><button data-tool="z" onclick="WF.tool(\'z\')">區域（不排座位）</button>' +
+      '<span id="planSt" style="font-size:12px;color:#8a7568;margin-left:6px"></span></div>' +
+      '<div class="tools" style="margin-top:8px"><button class="pri" onclick="WF.autoSeats()">🤖 自動偵測座位</button><span style="font-size:12px;color:#8a7568">先把每一桌標在桌子中央、設好人數，再按這裡；會依場圖上的椅子自動排座位編號（由上到下、由左到右）</span></div>' +
+      '<div id="autoSt" style="font-size:13px;margin-top:6px"></div>';
+  } else sb.style.display = 'none';
+
+  if (!img) { $('main').innerHTML = '<div class="empty">正式場圖準備中，完成後想樂創意會通知您填寫座位表 🙏</div>'; stats(); return; }
+  if (!edit && !ids().length) { $('main').innerHTML = '<div class="empty">正式場圖已收到，想樂創意正在標註桌位，完成後即可在這裡填寫座位 🙏</div>'; stats(); return; }
+
+  var h = '<div class="zoombar no-print"><button onclick="WF.zoom(-1)">－ 縮小</button><button onclick="WF.zoom(1)">＋ 放大</button>' + (edit ? '' : '<span style="font-size:12px;color:#8a7568;align-self:center">點桌號可直接跳到該桌填寫</span>') + '</div>';
+  if (!AR && plan && plan.ar) AR = plan.ar;
+  h += '<div class="mapbox" id="mapbox"><div class="map" id="map" style="width:' + (ZOOM * 100) + '%"><img id="mapImg" src="' + imgUrl(img) + '" alt="正式場圖" onload="WF.ar(this)">';
+  ids().forEach(function (id) { h += dotsHtml(id) + mkHtml(id); });
+  h += '</div></div>';
+  var tables = ids().filter(function (id) { return items()[id].kind !== 'zone'; }), zones = ids().filter(function (id) { return items()[id].kind === 'zone'; });
+  h += '<h2>桌次名單</h2><div class="cards">' + tables.map(cardHtml).join('') + '</div>';
+  if (zones.length) h += '<h2>區域需求</h2><div class="cards">' + zones.map(cardHtml).join('') + '</div>';
+  var pool = Object.keys(SEAT.tables || {}).filter(function (id) { return !items()[id] && filled(id); });
+  if (pool.length) h += '<h2>未安排的名單</h2><div class="notice">場圖調整後，以下名單原本的桌次已取消，請重新填到新的桌次。<div class="pool" style="margin-top:6px">' + pool.map(function (id) { return SEAT.tables[id].seats.filter(function (s) { return s && s.name; }).map(function (s) { return '<span>' + esc(s.name) + '</span>'; }).join(''); }).join('') + '</div><button style="margin-top:6px" onclick="WF.clearPool()">已重新安排，清除這區</button></div>';
+  $('main').innerHTML = h;
+  bindMap(); stats();
+  if (HL) { var c = $('card_' + HL); if (c) c.classList.add('hl'); }
+}
+function mkHtml(id) {
+  var it = items()[id], n = filled(id), cap = capOf(id);
+  var cls = it.kind === 'zone' ? 'zone' : (n === 0 ? '' : n > cap ? 'over' : n === cap ? 'full' : 'part');
+  var tb = (SEAT.tables || {})[id] || {}, tt = it.kind === 'zone' ? '' : String(tb.title || '').trim(), no = it.kind === 'zone' ? '' : String(tb.no || '').trim();
+  return '<div class="mk ' + cls + (SEL === id ? ' sel' : '') + '" data-id="' + id + '" style="left:' + it.x + '%;top:' + it.y + '%">' + esc(no || it.label) + (tt ? '<small>' + esc(tt.length > 6 ? tt.slice(0, 6) + '…' : tt) + '</small>' : '') + (it.kind === 'zone' ? '' : '<small>' + n + '/' + cap + '</small>') + '</div>';
+}
+function basePts(id) { var p = items()[id] && items()[id].pts; return Array.isArray(p) ? p : []; }
+function kidPts(id) { var p = items()[id] && items()[id].kids; return Array.isArray(p) ? p : []; }
+function pts(id) { return basePts(id).concat(kidPts(id)); }
+function baseCap(id) { return +(items()[id] || {}).cap || 0; }
+function capOf(id) { return baseCap(id) + kidPts(id).length; }
+function isExtraKid(id, i) { return i >= baseCap(id) && i < capOf(id); }
+function seatF(id, i, f) { if (f === 'kid' && isExtraKid(id, i)) return true; var t = (SEAT.tables || {})[id]; return !!(t && t.seats && t.seats[i] && t.seats[i][f]); }
+function seatName(id, i) { var t = (SEAT.tables || {})[id]; return (t && t.seats && t.seats[i] && String(t.seats[i].name || '').trim()) || ''; }
+function dotsHtml(id) {
+  return pts(id).map(function (p, i) { var nm = seatName(id, i); return '<div class="st' + (nm ? ' f' : '') + (seatF(id, i, 'kid') ? ' k' : '') + (seatF(id, i, 'veg') ? ' v' : '') + '"' + ((seatF(id, i, 'kid') || seatF(id, i, 'veg')) ? ' data-f="' + (seatF(id, i, 'kid') ? '童' : '') + (seatF(id, i, 'veg') ? '素' : '') + '"' : '') + ' data-sid="' + id + '" data-si="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%" title="' + (i + 1) + (nm ? '　' + esc(nm) : '') + '"></div>'; }).join('');
+}
+function cropHtml(id) {
+  var P = pts(id); if (!P.length || !AR) return '';
+  var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; });
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+  var W = Math.max(x1 - x0 + 6, 16), H = Math.max(y1 - y0 + 9, (W * 0.35) / AR);
+  var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; x0 = cx - W / 2; y0 = cy - H / 2;
+  var h = '<div class="chint">下圖是這桌的實際座位位置，編號對應下方格子</div><div class="crop" style="padding-top:' + (H * AR / W * 100).toFixed(2) + '%"><img src="' + imgUrl(SEAT.plan.img) + '" style="width:' + (10000 / W).toFixed(2) + '%;left:' + (-x0 / W * 100).toFixed(2) + '%;top:' + (-y0 / H * 100).toFixed(2) + '%">';
+  P.forEach(function (p, i) { var nm = seatName(id, i); h += '<div class="cd' + (nm ? ' f' : '') + (seatF(id, i, 'kid') ? ' k' : '') + (seatF(id, i, 'veg') ? ' v' : '') + '" data-cid="' + id + '" data-ci="' + i + '" style="left:' + ((p[0] - x0) / W * 100).toFixed(2) + '%;top:' + ((p[1] - y0) / H * 100).toFixed(2) + '%"><b>' + (i + 1) + '</b>' + '<i>' + esc(nm) + '</i></div>'; });
+  return h + '</div>';
+}
+function seatHl(id, i) {
+  document.querySelectorAll('.st.hl,.cd.hl').forEach(function (e) { e.classList.remove('hl'); });
+  if (id == null) return;
+  document.querySelectorAll('[data-sid="' + id + '"][data-si="' + i + '"],[data-cid="' + id + '"][data-ci="' + i + '"]').forEach(function (e) { e.classList.add('hl'); });
+}
+function focusSeat(id, i) {
+  jump(id);
+  setTimeout(function () { var f = document.querySelector('input[data-t="' + id + '"][data-i="' + i + '"]'); if (f) f.focus({ preventScroll: true }); }, 450);
+}
+function cardHtml(id) {
+  var it = items()[id], t = (SEAT.tables || {})[id] || {}, cap = capOf(id), n = filled(id);
+  if (it.kind === 'zone') return '<div class="card" id="card_' + id + '"><div class="hd"><b>' + esc(it.label) + '</b></div>' + (it.note ? '<div class="zdesc">' + esc(it.note) + '</div>' : '') + '<textarea data-note="' + id + '" placeholder="需求或備註（例：放 3 個立架、拍貼機需插座）">' + esc(t.note || '') + '</textarea></div>';
+  var seats = (t.seats || []).slice(), last = 0, s = '';
+  seats.forEach(function (x, i) { if (x && String(x.name || '').trim()) last = i + 1; });
+  var len = Math.max(cap, last), nk = 0, nv = 0;
+  for (var i = 0; i < len; i++) {
+    var x = seats[i] || {}, ov = i >= cap, xk = seatF(id, i, 'kid'), ex = isExtraKid(id, i); if (xk) nk++; if (x.veg) nv++;
+    s += '<label class="si' + (ov ? ' over-row' : '') + '"><em>' + (i + 1) + '</em><input data-t="' + id + '" data-i="' + i + '" value="' + esc(x.name || '') + '" placeholder="' + (ov ? '超出座位，請移到其他桌' : ex ? '兒童椅（加位）' : '姓名') + '">' +
+      '<button type="button" class="fl kid' + (xk ? ' on' : '') + '" data-fl="kid" data-ft="' + id + '" data-fi="' + i + '" title="需要兒童椅">童</button>' +
+      '<button type="button" class="fl veg' + (x.veg ? ' on' : '') + '" data-fl="veg" data-ft="' + id + '" data-fi="' + i + '" title="素食">素</button></label>';
+  }
+  var tags = (nk ? '兒童椅 ' + nk : '') + (nk && nv ? '・' : '') + (nv ? '素食 ' + nv : '');
+  return '<div class="card' + (pts(id).length > 20 ? ' wide' : '') + '" id="card_' + id + '"><div class="hd"><input class="tno" data-tno="' + id + '" value="' + esc(t.no || '') + '" placeholder="' + esc(it.label) + '" title="桌號（可改，例：A、B、主桌）"><input class="ttl" data-title="' + id + '" value="' + esc(t.title || '') + '" placeholder="桌名（例：主桌、男方同事）"><span class="pill">' + cap + ' 位</span><span class="cnt' + (n > cap ? ' over' : '') + '">已填 ' + n + '／' + cap + '</span></div>' +
+    (it.note ? '<div class="zdesc">' + esc(it.note) + '</div>' : '') + cropHtml(id) +
+    '<div class="fhint">桌號可自行修改（例：A、B）；按「童」標記需要兒童椅、「素」標記素食<br>圖上編號顏色：<span class="lg"><i style="border:1.5px solid #9D380E"></i>未填</span><span class="lg"><i style="background:#7a5a4a"></i>已填</span><span class="lg"><i style="background:#1f7a46"></i>素食</span><span class="lg"><i style="background:#2b78b0"></i>兒童椅</span>' + (tags ? '　<b style="color:#9D380E">本桌：' + tags + '</b>' : '') + '</div>' +
+    '<div class="seats">' + s + '</div><input class="note" data-note="' + id + '" style="margin-top:6px" value="' + esc(t.note || '') + '" placeholder="本桌備註"></div>';
+}
+function stats() {
+  var cap = 0, n = 0;
+  ids().forEach(function (id) { var it = items()[id]; if (it.kind !== 'zone') { cap += capOf(id); n += filled(id); } });
+  $('sFilled').textContent = n; $('sCap').textContent = cap;
+  var a = +FORM.paxAdult || 0, k = +FORM.paxKid612 || 0, u = +FORM.paxKidU6 || 0, g = +FORM.guaranteedPax || 0;
+  var lk = [], lv = [];
+  ids().forEach(function (id) {
+    var it = items()[id]; if (it.kind === 'zone') return; var t = (SEAT.tables || {})[id] || {}, nm = String(t.no || '').trim() || it.label;
+    var len = Math.max(capOf(id), (t.seats || []).length);
+    for (var i = 0; i < len; i++) { var x = (t.seats || [])[i] || {}, w = nm + ' 桌 ' + (i + 1) + ' 號' + (String(x.name || '').trim() ? '（' + esc(String(x.name).trim()) + '）' : ''); if (seatF(id, i, 'kid')) lk.push(w); if (x.veg) lv.push(w); }
+  });
+  var tk = lk.length, tv = lv.length;
+  $('flagSum').innerHTML = (lk.length ? '<div><b class="fk">童 兒童椅 ' + lk.length + ' 張</b>' + lk.join('、') + '</div>' : '') + (lv.length ? '<div><b class="fv">素 素食 ' + lv.length + ' 位</b>' + lv.join('、') + '</div>' : '');
+  $('sFlags').innerHTML = (tk ? '兒童椅 <b>' + tk + '</b> 張' : '') + (tk && tv ? '・' : '') + (tv ? '素食 <b>' + tv + '</b> 位' : '');
+  $('sForm').innerHTML = (a || k || u) ? '確認單 <b>' + (a + k + u) + '</b> 位<span style="font-size:12px;color:#8a7568">（大人 ' + a + (k ? '・兒童 ' + k : '') + (u ? '・6 歲以下 ' + u : '') + '）</span>' : (g ? '保證人數 <b>' + g + '</b> 位' : '');
+  var w = [];
+  if (cap && n > cap) w.push('已填名單超過座位數 ' + (n - cap) + ' 位，請調整或與想樂創意確認是否加位。');
+  if (cap && (a + k + u) > cap) w.push('確認單人數（' + (a + k + u) + '）多於場圖座位（' + cap + '），請與想樂創意確認。');
+  $('warn').innerHTML = w.map(function (x) { return '<div class="notice bad">' + esc(x) + '</div>'; }).join('');
+}
+function refreshMarks() {
+  var map = $('map'); if (!map) return;
+  map.querySelectorAll('.mk,.st').forEach(function (m) { m.remove(); });
+  ids().forEach(function (id) { map.insertAdjacentHTML('beforeend', dotsHtml(id) + mkHtml(id)); });
+  stats();
+}
+function refreshCardCount(id) {
+  var c = $('card_' + id); if (!c) return; var it = items()[id], n = filled(id), cap = capOf(id), el = c.querySelector('.cnt');
+  if (el) { el.textContent = '已填 ' + n + '／' + cap; el.className = 'cnt' + (n > cap ? ' over' : ''); }
+}
+
+// ── 地圖互動 ──
+function bindMap() {
+  var map = $('map'); if (!map) return;
+  var drag = null;
+  map.addEventListener('pointerdown', function (e) {
+    var mk = e.target.closest('.mk');
+    if (mk && staffOn()) { drag = { id: mk.dataset.id, el: mk, x0: e.clientX, y0: e.clientY, moved: false }; mk.setPointerCapture(e.pointerId); e.preventDefault(); }
+  });
+  map.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 4) drag.moved = true;
+    if (!drag.moved) return;
+    var p = pos(e); drag.el.style.left = p.x + '%'; drag.el.style.top = p.y + '%';
+  });
+  map.addEventListener('pointerup', function (e) {
+    if (drag) {
+      var d = drag; drag = null;
+      if (d.moved) { var p = pos(e), it = items()[d.id]; it.x = p.x; it.y = p.y; savePlan(); }
+      else select(d.id);
+      return;
+    }
+    if (staffOn() && KIDID && items()[KIDID]) { var ik = items()[KIDID]; ik.kids = kidPts(KIDID).slice(); ik.kids.push([pos(e).x, pos(e).y]); KIDID = null; refreshMarks(); ptsSt(); savePlan(); return; }
+    if (staffOn() && PTSID && items()[PTSID]) { var it = items()[PTSID]; it.pts = basePts(PTSID).slice(); it.pts.push([pos(e).x, pos(e).y]); refreshMarks(); ptsSt(); savePlan(); return; }
+    var sd = e.target.closest('.st');
+    if (sd) { focusSeat(sd.dataset.sid, +sd.dataset.si); return; }
+    var mk = e.target.closest('.mk');
+    if (mk) { jump(mk.dataset.id); return; }
+    if (staffOn() && TOOL) addAt(pos(e));
+  });
+}
+function pos(e) {
+  var r = $('mapImg').getBoundingClientRect();
+  var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+  return { x: Math.round(Math.max(0, Math.min(100, x)) * 10) / 10, y: Math.round(Math.max(0, Math.min(100, y)) * 10) / 10 };
+}
+function jump(id) {
+  HL = id; document.querySelectorAll('.card.hl').forEach(function (c) { c.classList.remove('hl'); });
+  var c = $('card_' + id); if (!c) return; c.classList.add('hl'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  var f = c.querySelector('.seats input'); if (f) { var empty = Array.prototype.filter.call(c.querySelectorAll('.seats input'), function (x) { return !x.value; })[0]; setTimeout(function () { (empty || f).focus({ preventScroll: true }); }, 400); }
+}
+
+// ── 想樂：自動偵測座位 ──
+// 座位偵測核心（純函式，頁面與測試共用）
+// D: RGBA Uint8 array, W/H: 尺寸, tables: [{x,y,cap}]（x,y 為 %）
+// 回傳 [{pts:[[x%,y%]], how, got, warn}]
+function wfDetectSeats(D0, W0, H0, tables) {
+  // 1) 統一重畫到標準寬度（只放大縮小，不改比例與配置）
+  var TW = 1600, sc = TW / W0, W = TW, H = Math.round(H0 * sc), D = new Uint8ClampedArray(W * H * 4);
+  for (var y = 0; y < H; y++) {
+    var fy = Math.min(H0 - 1, (y + 0.5) / sc - 0.5), y0 = Math.max(0, Math.floor(fy)), y1 = Math.min(H0 - 1, y0 + 1), wy = Math.max(0, fy - y0);
+    for (var x = 0; x < W; x++) {
+      var fx = Math.min(W0 - 1, (x + 0.5) / sc - 0.5), x0 = Math.max(0, Math.floor(fx)), x1 = Math.min(W0 - 1, x0 + 1), wx = Math.max(0, fx - x0);
+      var a = (y0 * W0 + x0) * 4, b = (y0 * W0 + x1) * 4, c = (y1 * W0 + x0) * 4, d = (y1 * W0 + x1) * 4, o = (y * W + x) * 4;
+      for (var k = 0; k < 3; k++) D[o + k] = (D0[a + k] * (1 - wx) + D0[b + k] * wx) * (1 - wy) + (D0[c + k] * (1 - wx) + D0[d + k] * wx) * wy;
+      D[o + 3] = 255;
+    }
+  }
+  // 2) 顏色分類
+  function cls(i) {
+    var r = D[i], g = D[i + 1], b = D[i + 2];
+    if (r > 195 && r - g > 35 && b - g > 10 && b > 140) return 1;                  // 粉紅椅
+    if (b > 170 && b - r > 35 && g > 110 && g - r > 10) return 2;                  // 藍椅（深／淺）
+    if (r > 220 && g > 200 && b > 140 && b < 215 && r - b > 25 && r - g < 30) return 3; // 米色（茶几）
+    return 0;
+  }
+  var lab = new Uint8Array(W * H), comps = [], stack = new Int32Array(W * H);
+  for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+    var p0 = yy * W + xx; if (lab[p0]) continue; var c0 = cls(p0 * 4); if (!c0) continue;
+    var sp = 0, n = 0, sx = 0, sy = 0, bx0 = xx, bx1 = xx, by0 = yy, by1 = yy; stack[sp++] = p0; lab[p0] = 1;
+    while (sp) {
+      var q = stack[--sp], qx = q % W, qy = (q - qx) / W; n++; sx += qx; sy += qy;
+      if (qx < bx0) bx0 = qx; if (qx > bx1) bx1 = qx; if (qy < by0) by0 = qy; if (qy > by1) by1 = qy;
+      if (qx + 1 < W && !lab[q + 1] && cls((q + 1) * 4) === c0) { lab[q + 1] = 1; stack[sp++] = q + 1; }
+      if (qx > 0 && !lab[q - 1] && cls((q - 1) * 4) === c0) { lab[q - 1] = 1; stack[sp++] = q - 1; }
+      if (qy + 1 < H && !lab[q + W] && cls((q + W) * 4) === c0) { lab[q + W] = 1; stack[sp++] = q + W; }
+      if (qy > 0 && !lab[q - W] && cls((q - W) * 4) === c0) { lab[q - W] = 1; stack[sp++] = q - W; }
+    }
+    if (n >= 20) comps.push({ c: c0, n: n, x: sx / n, y: sy / n, w: bx1 - bx0 + 1, h: by1 - by0 + 1 });
+  }
+  // 3) 椅子＝方形色塊（大小取中位數）
+  var sqs = comps.filter(function (o) { return o.c !== 3 && o.w / o.h > 0.65 && o.w / o.h < 1.55 && o.n / (o.w * o.h) > 0.55; });
+  var ns = sqs.map(function (o) { return o.n; }).sort(function (a, b) { return a - b; });
+  var med = ns.length ? ns[Math.floor(ns.length / 2)] : 300, side = Math.sqrt(med);
+  var chairs = sqs.filter(function (o) { return o.n > med * 0.45 && o.n < med * 2.2; });
+  // 4) 茶几（米色實心矩形）→ 依長短邊拆位
+  var sofas = [];
+  comps.filter(function (o) { return o.c === 3 && o.n > med * 3 && o.n < med * 16 && o.n / (o.w * o.h) > 0.8 && Math.min(o.w, o.h) > side * 1.5; }).forEach(function (o, gi) {
+    var hz = o.w >= o.h, L = Math.max(o.w, o.h), S = Math.min(o.w, o.h), k = Math.max(1, Math.round(L / (S * 0.95)));
+    for (var i = 0; i < k; i++) sofas.push({ x: hz ? o.x - o.w / 2 + o.w * (i + 0.5) / k : o.x, y: hz ? o.y : o.y - o.h / 2 + o.h * (i + 0.5) / k, hz: hz, sh: S * 0.8, g: gi, gx: o.x, gy: o.y, gl: L });
+  });
+  // 5) 依距離＋人數上限分配
+  // 桌面物件：米色區塊（相鄰段落合併，如長桌的分段）
+  var cb = comps.filter(function (o) { return o.c === 3 && o.n > med * 1.5; }).map(function (o) { return { x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: o.y - o.h / 2, y1: o.y + o.h / 2 }; });
+  // 兩塊之間是「線條」（暗色）才合併成同一張桌；中間是白色走道就不合併
+  function whiteGap(A, B, horiz) {
+    var n = 0, w = 0;
+    if (horiz) { var gx0 = Math.min(A.x1, B.x1), gx1 = Math.max(A.x0, B.x0), y0 = Math.max(A.y0, B.y0), y1 = Math.min(A.y1, B.y1);
+      for (var yy = y0 + (y1 - y0) * 0.2; yy <= y1 - (y1 - y0) * 0.2; yy += 2) for (var xx = gx0; xx <= gx1; xx++) { var i = (Math.round(yy) * W + Math.round(xx)) * 4; n++; if (D[i] > 235 && D[i + 1] > 235 && D[i + 2] > 235) w++; } }
+    else { var gy0 = Math.min(A.y1, B.y1), gy1 = Math.max(A.y0, B.y0), x0 = Math.max(A.x0, B.x0), x1 = Math.min(A.x1, B.x1);
+      for (var xx2 = x0 + (x1 - x0) * 0.2; xx2 <= x1 - (x1 - x0) * 0.2; xx2 += 2) for (var yy2 = gy0; yy2 <= gy1; yy2++) { var i2 = (Math.round(yy2) * W + Math.round(xx2)) * 4; n++; if (D[i2] > 235 && D[i2 + 1] > 235 && D[i2 + 2] > 235) w++; } }
+    return n ? w / n > 0.25 : false;
+  }
+  var gap = side * 0.9, merged = true;
+  while (merged) {
+    merged = false;
+    for (var i1 = 0; i1 < cb.length && !merged; i1++) for (var i2 = i1 + 1; i2 < cb.length; i2++) {
+      var A = cb[i1], B = cb[i2];
+      var ovY = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0), ovX = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0);
+      var gx = Math.max(A.x0, B.x0) - Math.min(A.x1, B.x1), gyy = Math.max(A.y0, B.y0) - Math.min(A.y1, B.y1);
+      var hj = ovY > Math.min(A.y1 - A.y0, B.y1 - B.y0) * 0.6 && gx < gap && !whiteGap(A, B, true);
+      var vj = ovX > Math.min(A.x1 - A.x0, B.x1 - B.x0) * 0.6 && gyy < gap && !whiteGap(A, B, false);
+      if (hj || vj) { cb[i1] = { x0: Math.min(A.x0, B.x0), x1: Math.max(A.x1, B.x1), y0: Math.min(A.y0, B.y0), y1: Math.max(A.y1, B.y1) }; cb.splice(i2, 1); merged = true; break; }
+    }
+  }
+  var T = tables.map(function (t, i) {
+    var x = t.x / 100 * W, y = t.y / 100 * H, r = null;
+    cb.forEach(function (b) { if (x >= b.x0 - side && x <= b.x1 + side && y >= b.y0 - side && y <= b.y1 + side) { if (!r || (b.x1 - b.x0) * (b.y1 - b.y0) > (r.x1 - r.x0) * (r.y1 - r.y0)) r = b; } });
+    return { i: i, x: x, y: y, cap: +t.cap || 0, s: [], r: r };
+  });
+  T.forEach(function (t) { if (t.r && T.some(function (u) { return u !== t && u.r === t.r; })) t.shared = true; });
+  T.forEach(function (t) { if (t.shared) t.r = null; });   // 兩桌被合成同一塊時改用標記位置
+  function dist(t, o) { if (!t.r) return Math.hypot(t.x - o.x, t.y - o.y); var dx = Math.max(t.r.x0 - o.x, 0, o.x - t.r.x1), dy = Math.max(t.r.y0 - o.y, 0, o.y - t.r.y1); return Math.hypot(dx, dy); }
+  function fill(list, kind, TT) {
+    var cand = [];
+    list.forEach(function (o, i) { o.k = kind; TT.forEach(function (t) { var d = dist(t, o); if (Math.hypot(t.x - o.x, t.y - o.y) < W * 0.2) cand.push({ i: i, o: o, t: t, d: d }); }); });
+    cand.sort(function (a, b) { return a.d - b.d; });
+    var used = {};
+    cand.forEach(function (c) { if (used[c.i] || c.t.s.length >= c.t.cap) return; used[c.i] = 1; c.t.s.push(c.o); });
+  }
+  fill(chairs, '椅子', T);
+  T.forEach(function (t) { t.round = t.s.length < Math.min(4, t.cap * 0.5); if (t.round) t.s = []; });
+  fill(sofas, '沙發', T.filter(function (t) { return t.s.length < t.cap && !t.round; }));
+  T.forEach(function (t) { t.s = t.s.map(function (o) { if (o.k !== '沙發') return o; var m = { k: o.k, g: o.g, gx: o.gx, gy: o.gy, gl: o.gl }; if (o.hz) { m.x = o.x; m.y = o.y + (t.y > o.y ? 1 : -1) * o.sh; } else { m.x = o.x + (t.x > o.x ? 1 : -1) * o.sh; m.y = o.y; } return m; }); });
+  // 6) 排號
+  function readOrder(arr, gy, gx, tol) {
+    var srt = arr.slice().sort(function (a, b) { return gy(a) - gy(b); }), rows = [];
+    srt.forEach(function (o) { var r = rows[rows.length - 1]; if (r && Math.abs(gy(o) - r.y0) < tol) r.a.push(o); else rows.push({ y0: gy(o), a: [o] }); });
+    var out = []; rows.forEach(function (r) { r.a.sort(function (a, b) { return gx(a) - gx(b); }).forEach(function (o) { out.push(o); }); }); return out;
+  }
+  return T.map(function (t) {
+    var s = t.s, list, how = s.some(function (o) { return o.k === '沙發'; }) ? '椅子＋沙發' : '椅子', warn = [];
+    if (t.round || s.length < t.cap * 0.5) {
+      var ci = (Math.round(t.y) * W + Math.round(t.x)) * 4, cc = [D[ci], D[ci + 1], D[ci + 2]], rr = [];
+      for (var a = 0; a < 16; a++) {
+        var ang = a / 16 * Math.PI * 2, d = 2;
+        for (; d < W * 0.15; d++) { var px = Math.round(t.x + Math.cos(ang) * d), py = Math.round(t.y + Math.sin(ang) * d); if (px < 0 || py < 0 || px >= W || py >= H) break; var ii = (py * W + px) * 4; if (Math.abs(D[ii] - cc[0]) + Math.abs(D[ii + 1] - cc[1]) + Math.abs(D[ii + 2] - cc[2]) > 60) break; }
+        rr.push(d);
+      }
+      rr.sort(function (a, b) { return a - b; }); var R = rr[Math.floor(rr.length / 2)] * 0.82; if (R < side * 2) R = W * 0.04;
+      list = []; for (var k2 = 0; k2 < t.cap; k2++) { var an = -Math.PI / 2 + k2 / t.cap * Math.PI * 2; list.push([t.x + Math.cos(an) * R, t.y + Math.sin(an) * R]); }
+      how = '桌緣平均排';
+    } else {
+      var gs = {};
+      s.forEach(function (o) { if (o.k === '沙發') (gs[o.g] = gs[o.g] || { cx: o.gx, cy: o.gy, l: o.gl, a: [] }).a.push(o); });
+      var glist = Object.keys(gs).map(function (k) { return gs[k]; });
+      s.forEach(function (o) {
+        if (o.k === '沙發') return;
+        var best = null, bd = 1e9; glist.forEach(function (g) { if (!g.l) return; var dd = Math.hypot(g.cx - o.x, g.cy - o.y); if (dd < bd) { bd = dd; best = g; } });
+        if (best && bd < best.l * 1.1) best.a.push(o); else glist.push({ cx: o.x, cy: o.y, l: 0, a: [o] });
+      });
+      list = [];
+      readOrder(glist, function (g) { return g.cy; }, function (g) { return g.cx; }, side * 2).forEach(function (g) {
+        readOrder(g.a, function (o) { return o.y; }, function (o) { return o.x; }, side * 1.2).forEach(function (o) { list.push([o.x, o.y]); });
+      });
+      // 可疑：離桌子特別遠的座位（可能抓到旁邊的椅子）
+      var ds = list.map(function (p) { return Math.hypot(p[0] - t.x, p[1] - t.y); }), sd = ds.slice().sort(function (a, b) { return a - b; }), mdn = sd[Math.floor(sd.length / 2)] || 1;
+      ds.forEach(function (d, i) { if (d > mdn * 2.2 && d > side * 6) warn.push(i + 1); });
+    }
+    return { pts: list.map(function (p) { return [Math.round(p[0] / W * 10000) / 100, Math.round(p[1] / H * 10000) / 100]; }), how: how, got: list.length, cap: t.cap, warn: warn };
+  });
+}
+
+function autoSeats(force) {
+  if (!staffOn() || !SEAT.plan) return Promise.resolve(null);
+  var tabs = ids().filter(function (id) { return items()[id].kind !== 'zone' && (+items()[id].cap || 0) > 0; });
+  if (!tabs.length) { alert('請先標出桌子'); return Promise.resolve(null); }
+  if (!force && tabs.some(function (id) { return pts(id).length; }) && !confirm('會重新排所有桌的座位點（已填的名字不會刪，但編號位置可能改變），確定？')) return Promise.resolve(null);
+  var st = $('autoSt'); if (st) st.textContent = '偵測中…';
+  return fetch(imgUrl(SEAT.plan.img)).then(function (r) { return r.blob(); }).then(createImageBitmap).then(function (bm) {
+    var W = bm.width, H = bm.height, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var cx = cv.getContext('2d'); cx.drawImage(bm, 0, 0); var D = cx.getImageData(0, 0, W, H).data;
+    AR = Math.round(H / W * 10000) / 10000;
+    var res = wfDetectSeats(D, W, H, tabs.map(function (id) { var it = items()[id]; return { x: it.x, y: it.y, cap: +it.cap || 0 }; }));
+    var rep = res.map(function (r, i) { var it = items()[tabs[i]]; it.pts = r.pts; return { label: it.label, got: r.got, cap: r.cap, how: r.how, warn: r.warn }; });
+    SEAT.plan.ar = AR; savePlan(); render();
+    var html = rep.map(function (r) { var bad = r.got < r.cap || r.warn.length; return '<span style="margin-right:10px;' + (bad ? 'color:#c0392b;font-weight:700' : '') + '">' + esc(r.label) + '：' + r.got + '/' + r.cap + (r.how === '椅子' ? '' : '（' + r.how + '）') + (r.warn.length ? '（請檢查 ' + r.warn.join('、') + ' 號）' : '') + (bad ? ' ⚠️' : ' ✓') + '</span>'; }).join('');
+    var st2 = $('autoSt'); if (st2) st2.innerHTML = '偵測完成，請看下方各桌特寫確認：' + html + '<br>不對的桌：點桌號 →「清除座位點」→「📍 依座位編號順序點場圖」手動點。';
+    return rep;
+  }).catch(function (e) { var st3 = $('autoSt'); if (st3) st3.textContent = '偵測失敗：' + e.message; return null; });
+}
+
+// ── 想樂：標桌 ──
+function nextNo() { var mx = 0; ids().forEach(function (id) { var m = String(items()[id].label).match(/^(\d+)/); if (m) mx = Math.max(mx, +m[1]); }); return mx + 1; }
+function addAt(p) {
+  var it, id = newId();
+  if (TOOL === 'z') { var nm = prompt('區域名稱（例：賓客活動區、送客區）'); if (!nm) return; it = { kind: 'zone', label: nm, cap: 0, note: '' }; }
+  else {
+    var cap = TOOL === 'tc' ? +prompt('這桌幾位？', '10') : +TOOL.slice(1); if (!cap) return;
+    var lb = prompt('桌名（可改成「主桌」「沙發區」等）', String(nextNo())); if (lb === null) return;
+    it = { kind: 'table', label: lb || String(nextNo()), cap: cap, note: '' };
+  }
+  it.x = p.x; it.y = p.y;
+  SEAT.plan = SEAT.plan || { img: driveId(ORDER.layoutPlanUrl), items: {} };
+  if (!SEAT.plan.img) SEAT.plan.img = driveId(ORDER.layoutPlanUrl);
+  SEAT.plan.items[id] = it; SEL = id;
+  render(); select(id); savePlan();
+}
+function select(id) {
+  SEL = id; refreshMarks();
+  var it = items()[id]; if (!it) return closePanel();
+  var p = $('panel');
+  p.innerHTML = '<div class="row"><b style="color:#9D380E">編輯：' + esc(it.label) + '</b><button style="margin-left:auto" onclick="WF.closePanel()">完成</button></div>' +
+    '<div class="row"><label>類型</label><select id="pKind"><option value="table"' + (it.kind !== 'zone' ? ' selected' : '') + '>桌位</option><option value="zone"' + (it.kind === 'zone' ? ' selected' : '') + '>區域（不排座位）</option></select>' +
+    '<label>名稱</label><input id="pLabel" value="' + esc(it.label) + '" style="width:120px"><label>人數</label><input id="pCap" type="number" min="0" value="' + (+it.cap || 0) + '" style="width:70px"></div>' +
+    '<div class="row"><label>給新人看的說明</label><input id="pNote" value="' + esc(it.note || '') + '" placeholder="例：沙發區、長桌；區域可寫用途" style="flex:1;min-width:180px"></div>' +
+    (it.kind === 'zone' ? '' : '<div class="row"><label>座位點</label><span id="ptsSt"></span><button onclick="WF.ptsMode()" id="ptsBtn"></button><button onclick="WF.ptsUndo()">↶ 復原一點</button><button onclick="WF.ptsClear()">清除座位點</button></div><div class="row"><label>兒童椅加位</label><span id="kidSt"></span><button onclick="WF.kidMode()" id="kidBtn">➕ 點場圖加一張兒童椅</button><button onclick="WF.kidUndo()">↶ 移除最後一張</button></div>') +
+    '<div class="row"><button class="danger" onclick="WF.del()">刪除這個標記</button>' + (filled(id) ? '<span style="font-size:12px;color:#c0392b">這桌已填 ' + filled(id) + ' 位，刪除後名單會移到「未安排」</span>' : '') + '</div>';
+  p.classList.add('show'); ptsSt();
+  var upd = function () { it.kind = $('pKind').value; it.label = $('pLabel').value.trim() || it.label; it.cap = Math.max(0, +$('pCap').value || 0); it.note = $('pNote').value; refreshMarks(); savePlan(); };
+  ['pKind', 'pLabel', 'pCap', 'pNote'].forEach(function (k) { $(k).addEventListener('change', upd); });
+}
+function ptsSt() {
+  var el = $('ptsSt'), b = $('ptsBtn'); if (!el || !SEL || !items()[SEL]) return;
+  el.textContent = basePts(SEL).length + '／' + baseCap(SEL);
+  var ks = $('kidSt'); if (ks) ks.textContent = kidPts(SEL).length + ' 張（另加在人數外，自動標「童」）'; var kb = $('kidBtn'); if (kb) { kb.textContent = KIDID === SEL ? '👉 請點場圖上兒童椅位置' : '➕ 點場圖加一張兒童椅'; kb.className = KIDID === SEL ? 'pri' : ''; }
+  b.textContent = PTSID === SEL ? '✓ 點完了' : '📍 依座位編號順序點場圖';
+  b.className = PTSID === SEL ? 'pri' : '';
+}
+function closePanel() { SEL = null; PTSID = null; KIDID = null; $('panel').classList.remove('show'); render(); }
+var planTimer = null;
+function savePlan() {
+  var st = $('planSt'); if (st) st.textContent = '配置未儲存…';
+  clearTimeout(planTimer);
+  planTimer = setTimeout(function () {
+    planTimer = null;
+    if (AR) SEAT.plan.ar = AR;
+    var plan = JSON.parse(JSON.stringify(SEAT.plan));
+    post({ token: TOKEN, action: 'saveSeatPlan', pw: PW, plan: plan }).then(function (r) {
+      var st2 = $('planSt');
+      if (r && r.success) { var b = JSON.parse(SY_BASE); b.plan = plan; b.v = 'map'; b.tables = b.tables || {}; SY_BASE = JSON.stringify(b); if (st2) st2.textContent = '✓ 配置已儲存 ' + now(); }
+      else { if (st2) st2.textContent = '配置儲存失敗：' + (r && r.error || ''); if (r && /密碼/.test(r.error || '')) { PW = ''; try { sessionStorage.removeItem('wfAmbaPw'); } catch (e) {} askPw('密碼已失效，請重新輸入'); } }
+    }).catch(function (e) { var st2 = $('planSt'); if (st2) st2.textContent = '配置儲存失敗：' + e.message; setTimeout(savePlan, 5000); });
+  }, 1000);
+}
+
+// ── 新人填名單 ──
+document.addEventListener('input', function (e) {
+  var el = e.target;
+  if (el.dataset.t !== undefined && el.dataset.i !== undefined) {
+    var t = tbl(el.dataset.t), i = +el.dataset.i;
+    while (t.seats.length <= i) t.seats.push({ name: '' });
+    var prev = t.seats[i] || {}; t.seats[i] = { name: el.value }; if (prev.kid) t.seats[i].kid = true; if (prev.veg) t.seats[i].veg = true;
+    var nm = el.value.trim();
+    document.querySelectorAll('[data-cid="' + el.dataset.t + '"][data-ci="' + i + '"]').forEach(function (c) { c.classList.toggle('f', !!nm); c.querySelector('i').textContent = nm; });
+    refreshCardCount(el.dataset.t); refreshMarks(); seatHl(el.dataset.t, i); scheduleSave();
+  } else if (el.dataset.note !== undefined) { tbl(el.dataset.note).note = el.value; scheduleSave(); }
+  else if (el.dataset.tno !== undefined) { tbl(el.dataset.tno).no = el.value.trim(); refreshMarks(); scheduleSave(); }
+  else if (el.dataset.title !== undefined) { tbl(el.dataset.title).title = el.value; refreshMarks(); scheduleSave(); }
+});
+
+document.addEventListener('focusin', function (e) { var el = e.target; if (el.dataset && el.dataset.t !== undefined && el.dataset.i !== undefined) seatHl(el.dataset.t, +el.dataset.i); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.fl'); if (!b) return;
+  e.preventDefault();
+  var id = b.dataset.ft, i = +b.dataset.fi, f = b.dataset.fl, t = tbl(id);
+  if (f === 'kid' && isExtraKid(id, i)) { alert('這是場地加的兒童椅位置'); return; }
+  while (t.seats.length <= i) t.seats.push({ name: '' });
+  var x = t.seats[i] = t.seats[i] || { name: '' };
+  if (x[f]) delete x[f]; else x[f] = true;
+  var c = $('card_' + id), y = window.scrollY; if (c) c.outerHTML = cardHtml(id);
+  window.scrollTo(0, y); refreshMarks(); seatHl(id, i); scheduleSave();
+});
+document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.cd'); if (c) { var f = document.querySelector('input[data-t="' + c.dataset.cid + '"][data-i="' + c.dataset.ci + '"]'); if (f) f.focus(); } });
+
+// ── 存檔與多人同步（與其他場地座位表同一套） ──
+var SY_BASE = null, SY_SAVING = false, saveTimer = null;
+function scheduleSave() { if (!LOADED || !SEAT.plan) return; clearTimeout(saveTimer); setStatus('saving', '編輯中…'); saveTimer = setTimeout(doSave, 1200); }
+function syFlat(o, p, m) {
+  m = m || {};
+  if (Array.isArray(o)) { m[p + '@a'] = String(o.length); o.forEach(function (v, i) { syFlat(v, p + '.' + i, m); }); }
+  else if (o && typeof o === 'object') { m[p + '@o'] = '1'; Object.keys(o).forEach(function (k) { syFlat(o[k], p + '.' + k, m); }); }
+  else m[p] = JSON.stringify(o === undefined ? null : o);
+  return m;
+}
+function syUnflat(m) {
+  var kids = {};
+  Object.keys(m).forEach(function (k) { var b = k.replace(/@[ao]$/, ''), i = b.lastIndexOf('.'); if (i < 0) return; (kids[b.slice(0, i)] = kids[b.slice(0, i)] || {})[b.slice(i + 1)] = 1; });
+  function has(q) { return m[q] !== undefined || m[q + '@a'] !== undefined || m[q + '@o'] !== undefined; }
+  function build(p) {
+    if (m[p + '@a'] !== undefined) { var n = +m[p + '@a'], a = []; for (var i = 0; i < n; i++) a.push(has(p + '.' + i) ? build(p + '.' + i) : null); return a; }
+    if (m[p + '@o'] !== undefined) { var o = {}; Object.keys(kids[p] || {}).forEach(function (s) { if (has(p + '.' + s)) o[s] = build(p + '.' + s); }); return o; }
+    return m[p] !== undefined ? JSON.parse(m[p]) : null;
+  }
+  return build('');
+}
+function syMerge(base, mine, theirs) {
+  var b = syFlat(base, ''), l = syFlat(mine, ''), r = syFlat(theirs, ''), out = {}, keys = {};
+  [b, l, r].forEach(function (o) { Object.keys(o).forEach(function (k) { keys[k] = 1; }); });
+  Object.keys(keys).forEach(function (k) { var v = l[k] === b[k] ? r[k] : l[k]; if (v !== undefined) out[k] = v; });
+  return syUnflat(out);
+}
+function syFetch() { return fetch(BASE_URL + '?token=' + encodeURIComponent(TOKEN) + '&action=getSeatData&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) { return (d && d.seat) || null; }); }
+function sySync(remote) {
+  if (!remote || remote.v !== 'map') return false;
+  var rs = JSON.stringify(remote); if (SY_BASE === null || rs === SY_BASE) return false;
+  var mine = JSON.parse(JSON.stringify(SEAT)), merged = syMerge(JSON.parse(SY_BASE), mine, remote);
+  SY_BASE = rs;
+  if (JSON.stringify(merged) === JSON.stringify(mine)) return false;
+  SEAT = merged; SEAT.tables = SEAT.tables || {}; render();
+  setStatus('saved', '↻ 已同步另一位的修改 ' + now());
+  return true;
+}
+function doSave() {
+  saveTimer = null;
+  if (SY_SAVING) { scheduleSave(); return; }
+  var str = JSON.stringify(SEAT);
+  if (str === SY_BASE) { setStatus('saved', '✓ 已儲存'); return; }
+  SY_SAVING = true; setStatus('saving', '儲存中…');
+  post({ token: TOKEN, action: 'saveSeatData', seat: JSON.parse(str), base: JSON.parse(SY_BASE) })
+    .then(function (r) { if (r && r.success === false) throw new Error(r.error || '伺服器拒絕'); return syFetch(); })
+    .then(function (remote) { SY_BASE = str; sySync(remote); SY_SAVING = false; setStatus('saved', '✓ 已儲存 ' + now()); })
+    .catch(function (e) { SY_SAVING = false; setStatus('error', '儲存失敗：' + e.message + '（稍後自動重試）'); setTimeout(scheduleSave, 8000); });
+}
+function syBusy() { var a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) || $('panel').classList.contains('show') || !!planTimer || !!document.querySelector('.mask'); }
+function syPoll() { if (!LOADED || SY_SAVING || saveTimer || document.hidden || syBusy()) return; syFetch().then(function (r) { if (!SY_SAVING && !saveTimer && !syBusy()) sySync(r); }).catch(function () {}); }
+setInterval(syPoll, 6000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) syPoll(); });
+window.addEventListener('beforeunload', function (e) { if (saveTimer || SY_SAVING || planTimer) { e.preventDefault(); e.returnValue = ''; } });
+
+window.WF = {
+  zoom: function (d) { ZOOM = Math.max(1, Math.min(3, ZOOM + d * 0.5)); var m = $('map'); if (m) m.style.width = (ZOOM * 100) + '%'; },
+  tool: function (t) { TOOL = TOOL === t ? null : t; document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === TOOL); }); },
+  closePanel: closePanel,
+  del: function () { if (!SEL || !confirm('刪除「' + items()[SEL].label + '」？')) return; delete SEAT.plan.items[SEL]; closePanel(); savePlan(); },
+  clearPool: function () { if (!confirm('確定已重新安排？這區名單會清除。')) return; Object.keys(SEAT.tables).forEach(function (id) { if (!items()[id]) delete SEAT.tables[id]; }); render(); scheduleSave(); },
+  ar: function (img) { if (!img.naturalWidth) return; var a = Math.round(img.naturalHeight / img.naturalWidth * 10000) / 10000; if (a !== AR) { AR = a; if (!$('panel').classList.contains('show')) render(); } },
+  ptsMode: function () { if (!SEL) return; KIDID = null; PTSID = PTSID === SEL ? null : SEL; if (PTSID) { TOOL = null; document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.remove('on'); }); } ptsSt(); },
+  kidMode: function () { if (!SEL) return; KIDID = KIDID === SEL ? null : SEL; PTSID = null; ptsSt(); },
+  kidUndo: function () { if (!SEL) return; items()[SEL].kids = kidPts(SEL).slice(0, -1); refreshMarks(); ptsSt(); savePlan(); },
+  ptsUndo: function () { if (!SEL) return; var it = items()[SEL]; it.pts = basePts(SEL).slice(0, -1); refreshMarks(); ptsSt(); savePlan(); },
+  ptsClear: function () { if (!SEL || !confirm('清除這桌所有座位點？')) return; items()[SEL].pts = []; refreshMarks(); ptsSt(); savePlan(); },
+  autoSeats: autoSeats,
+  importItems: function (list, replace) { if (!staffOn()) return false; SEAT.plan = SEAT.plan || { img: driveId(ORDER.layoutPlanUrl), items: {} }; if (replace) SEAT.plan.items = {}; list.forEach(function (o) { SEAT.plan.items[newId()] = { kind: o.kind || 'table', label: String(o.label), cap: +o.cap || 0, note: o.note || '', x: o.x, y: o.y }; }); savePlan(); render(); return true; },
+  info: function () { return { planImg: SEAT.plan && SEAT.plan.img, latest: driveId(ORDER.layoutPlanUrl) }; },
+  setPts: function (id, list) { if (!staffOn() || !items()[id]) return false; items()[id].pts = list; savePlan(); render(); return true; },
+  ids: function () { return ids().map(function (id) { return { id: id, label: items()[id].label, kind: items()[id].kind, cap: items()[id].cap, kids: kidPts(id).length }; }); },
+  setKids: function (id, list) { if (!staffOn() || !items()[id]) return false; items()[id].kids = list; savePlan(); render(); return true; },
+  applyImg: function () { SEAT.plan.img = driveId(ORDER.layoutPlanUrl); render(); savePlan(); }
+};
+load();
+})();
+</script>
+</body>
+</html>
